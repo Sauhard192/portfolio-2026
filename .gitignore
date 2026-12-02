@@ -3,3 +3,5 @@ dist
 dist-cloudflare
 *.local
 .DS_Store
+.media-originals
+.claude/

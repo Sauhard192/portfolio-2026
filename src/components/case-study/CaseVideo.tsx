@@ -34,10 +34,18 @@ export function CaseVideo({ video }: { video: ProjectVideo }) {
       syncPlayback()
     }, { threshold: 0.15 })
     observer.observe(element)
+    // Start buffering about one screen before the video scrolls into view.
+    const preloadObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      element.preload = 'auto'
+      preloadObserver.disconnect()
+    }, { rootMargin: '100% 0px' })
+    preloadObserver.observe(element)
     reducedMotion.addEventListener('change', syncPlayback)
     document.addEventListener('visibilitychange', syncPlayback)
     return () => {
       observer.disconnect()
+      preloadObserver.disconnect()
       reducedMotion.removeEventListener('change', syncPlayback)
       document.removeEventListener('visibilitychange', syncPlayback)
       element.pause()

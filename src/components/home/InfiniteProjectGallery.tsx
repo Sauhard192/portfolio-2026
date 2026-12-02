@@ -37,11 +37,6 @@ export function InfiniteProjectGallery({
 
   useEffect(() => { setHoveredProject(null) }, [projects])
 
-  useEffect(() => {
-    // Re-check the lens hit target even if the pointer has not moved.
-    galleryRef.current?.dispatchEvent(new Event('portfolio:filter-change'))
-  }, [disabledSlugs, galleryRef])
-
   return (
     <div ref={galleryRef} id="project-gallery" data-bounded={boundedList} className={`project-gallery project-gallery--${view}`}>
       <div className="project-gallery__surface">

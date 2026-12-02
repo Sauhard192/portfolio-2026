@@ -34,10 +34,12 @@
       ]
     },
     {
-      "video": "vid1.mp4"
+      "video": "vid1.mp4",
+      "poster": "vid1-poster.jpg"
     },
     {
-      "video": "vid2.mp4"
+      "video": "vid2.mp4",
+      "poster": "vid2-poster.jpg"
     },
 
     {

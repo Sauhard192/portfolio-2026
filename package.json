@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "build:cloudflare": "tsc -b && vite build --base / --outDir dist-cloudflare",
     "typecheck": "tsc -b --pretty false",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "media:videos": "node scripts/optimize-videos.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

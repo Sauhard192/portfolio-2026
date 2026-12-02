@@ -22,6 +22,10 @@ const visitedGridGalleries = new Set<string>()
 
 const VIEWPORT_EDGE_BUFFER = 64
 const CASE_META_STAGGER = 0.12
+// Seconds: how quickly the case-study entrance finishes once the reader starts scrolling.
+const CASE_ENTRANCE_RUSH = 0.3
+const SCROLL_INTENT_EVENTS = ['wheel', 'touchmove', 'keydown'] as const
+const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'End', 'Home', ' '])
 
 const isVisibleInViewport = (element: HTMLElement) => {
   const bounds = element.getBoundingClientRect()
@@ -189,13 +193,38 @@ export function usePageEntrance(scopeRef: RefObject<HTMLElement | null>, view?: 
         }
       }
 
+      // Scrolling during the entrance fast-forwards it instead of being blocked.
+      let rushRequested = false
+      const rushEntrance = () => {
+        if (!timeline) return
+        const remaining = timeline.duration() - timeline.time()
+        if (remaining > CASE_ENTRANCE_RUSH) timeline.timeScale(remaining / CASE_ENTRANCE_RUSH)
+      }
+      const handleScrollIntent = (event: Event) => {
+        if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) return
+        removeScrollIntentListeners()
+        rushRequested = true
+        rushEntrance()
+      }
+      const removeScrollIntentListeners = () => {
+        SCROLL_INTENT_EVENTS.forEach(type => window.removeEventListener(type, handleScrollIntent, true))
+      }
+      SCROLL_INTENT_EVENTS.forEach(type => (
+        window.addEventListener(type, handleScrollIntent, { capture: true, passive: true })
+      ))
+      const markCaseEntranceDone = () => {
+        removeScrollIntentListeners()
+        markCaseContentReady()
+      }
+
       entranceFrame = requestAnimationFrame(() => {
         entranceFrame = requestAnimationFrame(() => {
           if (reducedMotion) {
-            timeline = gsap.timeline({ onComplete: markCaseContentReady }).to(
+            timeline = gsap.timeline({ onComplete: markCaseEntranceDone }).to(
               [...headerElements, ...allTextLines, ...allMetadata, ...initialCaseElements],
               { opacity: 1, y: 0, duration: 0.22, stagger: 0.025, ease: 'power2.out' },
             )
+            if (rushRequested) rushEntrance()
             return
           }
 
@@ -246,11 +275,13 @@ export function usePageEntrance(scopeRef: RefObject<HTMLElement | null>, view?: 
             )
           })
 
-          timeline.call(markCaseContentReady)
+          timeline.call(markCaseEntranceDone)
+          if (rushRequested) rushEntrance()
         })
       })
 
       return () => {
+        removeScrollIntentListeners()
         cancelAnimationFrame(entranceFrame)
         timeline?.kill()
         delete scope.dataset.caseContentReady

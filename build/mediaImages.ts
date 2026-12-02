@@ -8,6 +8,8 @@ export const IMAGE_PRESETS = {
   small: { size: 480, quality: 82 },
   medium: { size: 960, quality: 84 },
   spiral: { size: 1024, quality: 84 },
+  // Bridges medium → detail so phones (~1170px at 3x) don't fetch the 2560px file.
+  large: { size: 1440, quality: 86 },
   detail: { size: 2560, quality: 88 },
 } as const
 

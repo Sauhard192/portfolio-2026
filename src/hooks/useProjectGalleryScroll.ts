@@ -77,7 +77,8 @@ export function useProjectGalleryScroll({ projects, view, boundedList, positionM
       infinite: false,
       overscroll: false,
       smoothWheel: !reducedMotion,
-      syncTouch: !reducedMotion,
+      // Touch uses the device's native momentum; Lenis only reads the scroll position.
+      syncTouch: false,
       wheelMultiplier: 0.85,
     })
 

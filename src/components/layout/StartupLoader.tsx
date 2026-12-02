@@ -6,11 +6,13 @@ import { wait, waitForInitialMedia } from './startupAssets'
 import logo from '../../assets/icons/jhelli-logo.svg'
 
 // Seconds: pause → fade in → fill → hold → fade out → page rises.
-const OPENING_PAUSE = 0.3
-const LOGO_FADE = 0.4
-const LOGO_FILL = 2.2
-const READY_HOLD = 0.25
-const ASSET_DEADLINE_MS = 4500
+const OPENING_PAUSE = 0.15
+const LOGO_FADE = 0.3
+const LOGO_FILL = 1.2
+const READY_HOLD = 0.1
+const LOGO_EXIT = 0.2
+const CURTAIN_RISE = 0.9
+const ASSET_DEADLINE_MS = 3000
 
 export function StartupLoader() {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -57,12 +59,12 @@ export function StartupLoader() {
           release()
           setVisible(false)
         },
-      }).to(mark, { opacity: 0, duration: reduced ? 0.2 : 0.3, ease: 'power2.in' })
+      }).to(mark, { opacity: 0, duration: LOGO_EXIT, ease: 'power2.in' })
       if (reduced) {
         exit.to(root, { opacity: 0, duration: 0.22, ease: 'power2.out' })
       } else {
-        // Preserve the existing startup curtain and page-entrance handoff.
-        exit.fromTo(curtain, { y: '100vh' }, { y: 0, duration: 1.2, ease: 'power4.inOut' })
+        // Start the curtain halfway through the logo fade so the handoff overlaps.
+        exit.fromTo(curtain, { y: '100vh' }, { y: 0, duration: CURTAIN_RISE, ease: 'power4.inOut' }, LOGO_EXIT / 2)
       }
     })
 

@@ -8,7 +8,8 @@
   "hero": "cover.png",
   "sections": [
     {
-      "video": "vid1.mp4"
+      "video": "vid1.mp4",
+      "poster": "vid1-poster.jpg"
     },
     {
       "title": "Inventory UI",

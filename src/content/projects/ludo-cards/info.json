@@ -18,7 +18,8 @@
       ]
     },
     {
-      "video": "vid1.mp4"
+      "video": "vid1.mp4",
+      "poster": "vid1-poster.jpg"
     },
     {
       "images":[
@@ -47,7 +48,8 @@
       "body": "Cards are the main strategic layer of Ludo Cards, giving players different ways to move, attack, defend, and influence the board. Each card was designed to communicate its effect quickly while still feeling distinct and collectible."
     },
     {
-      "video": "vid2.mp4"
+      "video": "vid2.mp4",
+      "poster": "vid2-poster.jpg"
     },
 
     {
@@ -55,25 +57,30 @@
       "body": "The gameplay experience focused on making each turn easy to understand, from choosing cards and selecting pawns to attacking, defending, and reacting to changing board states. An onboarding tutorial introduced these mechanics through guided play, helping players learn the added strategy without relying on long instructions."
     },
     {
-      "video": "vid7.mp4"
+      "video": "vid7.mp4",
+      "poster": "vid7-poster.jpg"
     },
     {
       "videos": [
         {
-          "video": "vid3.mp4"
+          "video": "vid3.mp4",
+          "poster": "vid3-poster.jpg"
         },
         {
-          "video": "vid4.mp4"
+          "video": "vid4.mp4",
+          "poster": "vid4-poster.jpg"
         }
       ]
     },
     {
       "videos": [
         {
-          "video": "vid5.mp4"
+          "video": "vid5.mp4",
+          "poster": "vid5-poster.jpg"
         },
         {
-          "video": "vid6.mp4"
+          "video": "vid6.mp4",
+          "poster": "vid6-poster.jpg"
         }
       ]
     }

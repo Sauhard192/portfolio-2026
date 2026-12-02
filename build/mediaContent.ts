@@ -120,11 +120,12 @@ export function mediaContent(): Plugin {
         const imagePath = id.slice(imagePrefix.length)
         this.addWatchFile(imagePath)
         const variants = await optimizeImage(imagePath)
-        const names = ['small', 'medium', 'detail'] as const
+        const names = ['small', 'medium', 'large', 'detail'] as const
         const imports = names.map((name) => `import ${name} from ${JSON.stringify(`${normalizePath(variants[name].path)}?url&no-inline`)};`)
         const unique = names.filter((name, index) => names.findIndex((other) => variants[other].width === variants[name].width) === index)
         const srcSet = unique.map((name) => `${name} + ' ${variants[name].width}w'`).join(` + ', ' + `)
-        const thumbSet = unique.filter((name) => name !== 'detail').map((name) => `${name} + ' ${variants[name].width}w'`).join(` + ', ' + `)
+        // Thumbnails stay capped at medium so Home cards keep their current weight.
+        const thumbSet = unique.filter((name) => name === 'small' || name === 'medium').map((name) => `${name} + ' ${variants[name].width}w'`).join(` + ', ' + `)
         const animation = await optimizeAnimation(imagePath)
         if (animation) imports.push(`import animation from ${JSON.stringify(`${normalizePath(animation)}?url&no-inline`)};`)
         return `${imports.join('\n')}\nexport default {src:detail,srcSet:${srcSet},width:${variants.detail.width},height:${variants.detail.height},thumbnail:{src:small,srcSet:${thumbSet}}${animation ? ',animatedSrc:animation' : ''}};`
@@ -200,6 +201,7 @@ export function mediaContent(): Plugin {
         }
         const variants = await optimizeImage(imagePath)
         for (const [name, variant] of Object.entries(variants)) {
+          if (name === 'large') continue // Art/Photography don't use this size yet.
           imports.push(`import image${index}_${name} from ${JSON.stringify(`${normalizePath(variant.path)}?url&no-inline`)};`)
         }
         const small = `image${index}_small`

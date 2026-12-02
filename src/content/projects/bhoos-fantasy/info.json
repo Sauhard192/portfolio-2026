@@ -49,15 +49,18 @@
     },
 
     {
-      "video": "vid1.mp4"
+      "video": "vid1.mp4",
+      "poster": "vid1-poster.jpg"
     },
     {
       "videos": [
         {
-          "video": "vid2.mp4"
+          "video": "vid2.mp4",
+          "poster": "vid2-poster.jpg"
         },
         {
-          "video": "vid3.mp4"
+          "video": "vid3.mp4",
+          "poster": "vid3-poster.jpg"
         }
       ]
     },
